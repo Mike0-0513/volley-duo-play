@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Volley Duo · Play Online</title>
+    <script type="module" crossorigin src="./assets/online-RKGmA-3K.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/movement-CC_aIXG5.js">
+    <link rel="modulepreload" crossorigin href="./assets/serviceZone-bbRL_2n9.js">
+    <link rel="stylesheet" crossorigin href="./assets/movement-D-ZAErWY.css">
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="wordmark"><span class="mark" aria-hidden="true"></span>Volley Duo</div>
+      <nav aria-label="Game modes"><a href="./index.html">Practice court</a><a href="./pve.html">Play vs AI</a><a href="./online.html" aria-current="page">Play Online</a></nav>
+    </header>
+    <main>
+      <section class="arena" aria-label="Online match court"><div id="court" class="service-court"></div></section>
+      <aside class="sidebar">
+        <h1>Play Online</h1>
+        <p role="status" id="online-status"></p>
+        <p id="online-server" class="hint" role="status" hidden></p>
+        <form class="ball-lab" id="online-entry">
+          <div class="ball-selects">
+            <label>Nickname <input name="nickname" required maxlength="48" autocomplete="nickname" /></label>
+          </div>
+          <fieldset class="court-theme"><legend>Court theme for new room</legend><div class="court-theme-grid"></div></fieldset>
+          <div class="ball-actions"><button class="launch" type="submit" value="create">Create room</button></div>
+          <div class="ball-selects">
+            <label>Six-digit room code <input name="code" inputmode="numeric" maxlength="6" autocomplete="off" /></label>
+          </div>
+          <div class="ball-actions"><button type="submit" value="join">Join room</button></div>
+        </form>
+        <section id="online-room" hidden>
+          <div class="room-code"><div><span>Room code</span><strong id="room-code"></strong></div><button type="button" id="copy-code">Copy code</button></div>
+          <p class="hint" id="online-court-theme"></p>
+          <ul id="online-roster"></ul>
+          <div class="ball-actions"><button id="online-ready" type="button">Ready</button><button class="launch" id="online-start" type="button">Start match</button><button id="online-leave" type="button">Leave room</button></div>
+          <p class="hint" id="online-keys">A · WASD | B · arrows</p>
+          <section class="match-score" id="online-score" aria-label="Match score" hidden>
+            <div><span id="own-name"></span><strong id="own-score">0</strong><small>Serve</small></div>
+            <div><span id="other-name"></span><strong id="other-score">0</strong><small>Serve</small></div>
+          </section>
+          <p id="match-result" role="status"></p>
+          <p id="online-cue" class="match-step"></p>
+          
+        </section>
+      </aside>
+    </main>
+  </body>
+</html>
