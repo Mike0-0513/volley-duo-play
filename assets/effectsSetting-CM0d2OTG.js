@@ -1,4 +1,4 @@
-import{d as $,l as p,v as f,a as c,n as h,o as v,q as b}from"./effectRules-BoOAGpKl.js";function E(l,o){const{stats:e,role:u,bio:d}=$[o],r=(n,a)=>{const i=n*Math.PI/3-Math.PI/2;return[120+Math.cos(i)*a,96+Math.sin(i)*a]},t=n=>n.map((a,i)=>r(i,a*6.4).join(",")).join(" "),s=p.map((n,a)=>`${n} ${e[a]}／10`).join("，");l.innerHTML=`<figure class="character-radar" data-profile="${o}">
+import{d as $,o as p,v as f,a as c,q as h,s as v,t as b}from"./effectRules-B9hr1Sip.js";function E(l,o){const{stats:e,role:u,bio:d}=$[o],r=(n,a)=>{const i=n*Math.PI/3-Math.PI/2;return[120+Math.cos(i)*a,96+Math.sin(i)*a]},t=n=>n.map((a,i)=>r(i,a*6.4).join(",")).join(" "),s=p.map((n,a)=>`${n} ${e[a]}／10`).join("，");l.innerHTML=`<figure class="character-radar" data-profile="${o}">
     <figcaption>${u}</figcaption>
     <svg viewBox="0 0 240 192" role="img" aria-label="${s}">
       ${[2,4,6,8,10].map(n=>`<polygon class="radar-grid" points="${t(p.map(()=>n))}"/>`).join("")}
