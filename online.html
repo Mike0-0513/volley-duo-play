@@ -1,51 +1,114 @@
 <!doctype html>
-<html lang="en">
+<html lang="zh-Hant">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Volley Duo · Play Online</title>
-    <script type="module" crossorigin src="./assets/online-Cd7K8x7j.js"></script>
-    <link rel="modulepreload" crossorigin href="./assets/movement-CC_aIXG5.js">
-    <link rel="modulepreload" crossorigin href="./assets/serviceZone-DDfOofP6.js">
-    <link rel="stylesheet" crossorigin href="./assets/movement-D-ZAErWY.css">
+    <script type="module" crossorigin src="./assets/online-C5nrRMRf.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/effectRules-BoOAGpKl.js">
+    <link rel="modulepreload" crossorigin href="./assets/movement-DwYb22mm.js">
+    <link rel="modulepreload" crossorigin href="./assets/setup-DPxTU8eh.js">
+    <link rel="modulepreload" crossorigin href="./assets/preferences-Dp4SvqF2.js">
+    <link rel="modulepreload" crossorigin href="./assets/effectsSetting-vQfz2LIr.js">
+    <link rel="stylesheet" crossorigin href="./assets/movement-CvOzLJ6y.css">
+    <link rel="stylesheet" crossorigin href="./assets/setup-ScQO7tuO.css">
+    <link rel="stylesheet" crossorigin href="./assets/effectsSetting-Cxqdx8Xl.css">
+    <link rel="stylesheet" crossorigin href="./assets/online-DlrSZG9f.css">
   </head>
   <body>
-    <header class="topbar">
-      <div class="wordmark"><span class="mark" aria-hidden="true"></span>Volley Duo</div>
-      <nav aria-label="Game modes"><a href="./index.html">Practice court</a><a href="./pve.html">Play vs AI</a><a href="./online.html" aria-current="page">Play Online</a></nav>
+    <header class="match-bar">
+      <a class="wordmark" href="./index.html"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0ZM11 2c-2 3-2 7 0 10m0 0c5 0 8 2 10 5m-10-5c-2 5-5 7-8 7M15 3c-1 2-1 4-1 6m4 6-4 5M4 9l4 2"/></svg>Volley Duo</a>
+      <p id="online-mode-title">多人模式</p>
+      <div class="match-bar-actions">
+        <button type="button" id="online-match-settings" aria-keyshortcuts="Escape" hidden>⚙ 設定</button>
+        <button type="button" data-audio-mute data-mute-text="靜音" data-unmute-text="取消靜音" aria-pressed="false">靜音</button>
+      </div>
     </header>
-    <main>
-      <section class="arena" aria-label="Online match court"><div id="court" class="service-court"></div></section>
-      <aside class="sidebar">
-        <h1>Play Online</h1>
-        <p role="status" id="online-status"></p>
-        <p id="online-server" class="hint" role="status" hidden></p>
-        <form class="ball-lab" id="online-entry">
-          <div class="ball-selects">
-            <label>Nickname <input name="nickname" required maxlength="48" autocomplete="nickname" /></label>
-          </div>
-          <fieldset class="court-theme"><legend>Court theme for new room</legend><div class="court-theme-grid"></div></fieldset>
-          <div class="ball-actions"><button class="launch" type="submit" value="create">Create room</button></div>
-          <div class="ball-selects">
-            <label>Six-digit room code <input name="code" inputmode="numeric" maxlength="6" autocomplete="off" /></label>
-          </div>
-          <div class="ball-actions"><button type="submit" value="join">Join room</button></div>
-        </form>
-        <section id="online-room" hidden>
-          <div class="room-code"><div><span>Room code</span><strong id="room-code"></strong></div><button type="button" id="copy-code">Copy code</button></div>
+    <div id="online-shell">
+      <p id="online-status" role="status"></p>
+      <p id="online-server" class="hint" role="status" hidden></p>
+      <form id="online-entry">
+        <header class="setup-heading"><div><p>PLAY ONLINE</p><h1>多人模式</h1></div><a href="./index.html">← 返回首頁</a></header>
+        <label>玩家暱稱 <input name="nickname" required maxlength="48" autocomplete="nickname"></label>
+        <div class="online-entry-options">
+          <section><h2>建立房間</h2><label>房間人數 <select name="capacity"><option>2</option><option>3</option><option>4</option></select></label>
+            <button class="launch" type="submit" value="create">建立房間</button></section>
+          <section><h2>加入房間</h2><label>六位數房號 <input name="code" inputmode="numeric" maxlength="6" autocomplete="off"></label>
+            <button type="submit" value="join">加入房間</button></section>
+        </div>
+      </form>
+      <section id="online-room" hidden>
+        <header id="online-room-top">
+          <div class="room-code"><div><span>房號</span><strong id="room-code"></strong></div><button type="button" id="copy-code"><svg class="online-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V4H4v12h4"/></svg> 複製房號</button></div>
           <p class="hint" id="online-court-theme"></p>
-          <ul id="online-roster"></ul>
-          <div class="ball-actions"><button id="online-ready" type="button">Ready</button><button class="launch" id="online-start" type="button">Start match</button><button id="online-leave" type="button">Leave room</button></div>
-          <p class="hint" id="online-keys">A · WASD | B · arrows</p>
-          <section class="match-score" id="online-score" aria-label="Match score" hidden>
-            <div><span id="own-name"></span><strong id="own-score">0</strong><small>Serve</small></div>
-            <div><span id="other-name"></span><strong id="other-score">0</strong><small>Serve</small></div>
-          </section>
-          <p id="match-result" role="status"></p>
-          <p id="online-cue" class="match-step"></p>
-          
-        </section>
+          <button id="online-room-settings" type="button">⚙ 房間設定</button>
+          <button id="online-leave" type="button">離開房間</button>
+        </header>
+        <section id="online-lineup" aria-label="房間陣容"></section>
+        <div class="ball-actions" id="online-lobby-actions"><button id="online-ready" type="button">準備</button><button class="launch" id="online-start" type="button">開始比賽</button></div>
+        <small id="online-keys" hidden></small>
+      </section>
+    </div>
+    <main id="online-match" hidden>
+      <aside class="match-team" data-team="home">
+        <div class="team-score"><h2>己方 <span id="own-name"></span></h2><strong id="own-score">0</strong><small>◉ 發球權</small></div>
+        <div class="match-roster" data-roster="home"></div>
+        <section id="rally-boost" class="rally-boost" hidden><span>Rally Boost · <span id="online-waves"></span></span><strong id="online-boost"></strong><progress aria-label="Rally Boost"></progress></section>
       </aside>
+      <section class="arena" aria-label="排球場"><div id="court" class="service-court" tabindex="-1"></div></section>
+      <aside class="match-team" data-team="away">
+        <div class="team-score"><h2>對方 <span id="other-name"></span></h2><strong id="other-score">0</strong><small>◉ 發球權</small></div>
+        <div class="match-roster" data-roster="away"></div>
+        <section class="match-guide"><p id="match-result" role="status"></p><p id="online-cue" class="match-step"></p></section>
+        <button type="button" id="online-match-leave">離開房間</button>
+      </aside>
+      
     </main>
+    <main id="pve-results" aria-labelledby="result-title" hidden>
+      <header class="results-hero">
+        <a class="results-brand" href="./index.html">Volley Duo</a>
+        <div class="results-outcome">
+          <div><p>比賽結算</p><h1 id="result-title" tabindex="-1"></h1></div>
+          <div class="results-final" aria-label="最終比分">
+            <div><span>己方</span><strong id="results-home-score"></strong></div>
+            <span aria-hidden="true">–</span>
+            <div><span>對方</span><strong id="results-away-score"></strong></div>
+          </div>
+        </div>
+        <dl id="results-match-meta" class="results-meta"></dl>
+      </header>
+      <div class="results-tabs" role="tablist" aria-label="結算數據">
+        <button type="button" id="results-overview-tab" role="tab" aria-controls="results-overview">比賽總覽</button>
+        <button type="button" id="results-players-tab" role="tab" aria-controls="results-players">球員數據</button>
+      </div>
+      <section id="results-overview" role="tabpanel" aria-labelledby="results-overview-tab">
+        <div class="results-records" id="results-records"></div>
+        <div class="results-comparison" id="results-comparison"></div>
+      </section>
+      <section id="results-players" role="tabpanel" aria-labelledby="results-players-tab" hidden></section>
+      <footer class="results-actions">
+        <button type="button" id="results-rematch">返回賽前房間</button>
+        <button type="button" id="results-setup">離開房間</button>
+        <a href="./index.html">返回首頁</a>
+      </footer>
+    </main>
+    <dialog id="online-swaps" aria-labelledby="swap-title">
+      <h2 id="swap-title">⇄ 換位邀請</h2><div id="swap-from"></div><p id="swap-description"></p><p id="swap-time"></p>
+      <div class="ball-actions"><button type="button" id="swap-accept">同意</button><button type="button" id="swap-reject">拒絕</button><button type="button" id="swap-cancel">取消邀請</button></div>
+    </dialog>
+    <dialog id="online-settings-dialog" aria-labelledby="online-settings-title">
+      <header><h2 id="online-settings-title">房間設定</h2><form method="dialog"><button type="submit">關閉</button></form></header>
+      <div id="online-room-options"></div>
+    </dialog>
+    <dialog id="online-match-options" aria-labelledby="online-match-options-title">
+      <header><h2 id="online-match-options-title">聲音與畫面設定</h2><form method="dialog"><button type="submit">關閉</button></form></header>
+      <p>開啟設定時，比賽仍會繼續。</p><div id="online-audio-options"></div>
+    </dialog>
+    <dialog id="character-picker" aria-labelledby="picker-title">
+      <header><h2 id="picker-title">Choose character</h2><form method="dialog"><button type="submit" aria-label="Close">×</button></form></header>
+      <div class="selection-grid"></div>
+      <div id="picker-radar" aria-live="polite"></div>
+      <button type="button" id="picker-confirm">Confirm character</button>
+    </dialog>
   </body>
 </html>

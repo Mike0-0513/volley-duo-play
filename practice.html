@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Volley Duo — Practice Court</title>
+    <script type="module" crossorigin src="./assets/court-W7VRnaib.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/effectRules-BoOAGpKl.js">
+    <link rel="modulepreload" crossorigin href="./assets/movement-DwYb22mm.js">
+    <link rel="modulepreload" crossorigin href="./assets/CourtThemePicker-NCtiC4yC.js">
+    <link rel="stylesheet" crossorigin href="./assets/movement-CvOzLJ6y.css">
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="wordmark" href="./index.html" style="color: inherit; text-decoration: none"><span class="mark" aria-hidden="true"></span>Volley Duo</a>
+      <nav aria-label="Test modes">
+        <a href="./practice.html" aria-current="page">Practice court</a>
+        <a href="./pve.html">Play vs AI</a>
+      <a href="./online.html">Play Online</a></nav>
+    </header>
+    <main>
+      <section class="arena" aria-label="Practice court">
+        <div id="court" role="img" aria-label="Overhead volleyball court, with your two players on the lower half"></div>
+      </section>
+      <aside class="sidebar">
+        <h1>Practice Court</h1>
+        <fieldset class="court-theme"><legend>Court theme</legend><div class="court-theme-grid"></div></fieldset>
+        <p class="hint">Double-tap any direction to dive.</p>
+        <button type="button" data-audio-mute aria-pressed="false">Mute</button>
+        <div class="bindings">
+          <div class="binding"><span class="player-tag blue">A</span><span>Player A</span><div class="keyset"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></div></div>
+          <div class="binding"><span class="player-tag teal">B</span><span>Player B</span><div class="keyset"><kbd>↑</kbd><kbd>←</kbd><kbd>↓</kbd><kbd>→</kbd></div></div>
+        </div>
+        <details class="ball-lab receive-practice" open>
+          <summary id="practice-heading">Receive Practice · First contact only</summary>
+          <form id="receive-practice">
+            <label>Practice mode
+              <select id="practice-mode">
+                <option value="receive">Receive Practice · First contact only</option>
+                <option value="attack">Attack Practice · Receive, set &amp; spike</option>
+              </select>
+            </label>
+            <p class="practice-help" id="practice-help">Practice the first contact. The pass continues to its target. Choose Attack Practice to set and spike.</p>
+            <div class="ball-selects">
+              <label>Incoming route <select id="receive-kind"></select></label>
+              <label>Incoming quality
+                <select id="incoming-quality">
+                  <option value="NORMAL">Normal</option>
+                  <option value="GREAT">Great</option>
+                  <option value="PERFECT">Perfect</option>
+                </select>
+              </label>
+              <label>Target
+                <select id="receive-target-mode">
+                  <option value="fixed">Fixed</option>
+                  <option value="random">Random</option>
+                </select>
+              </label>
+            </div>
+            <fieldset id="receive-target">
+              <legend>Fixed target (m)</legend>
+              <label>X <input name="receiveX" type="number" step="any" required></label>
+              <label>Y <input name="receiveY" type="number" step="any" required></label>
+            </fieldset>
+            <div class="ball-actions">
+              <button class="launch" type="submit">Launch incoming ball</button>
+              <button id="reset-receive" type="button">Reset</button>
+            </div>
+            <output id="receive-result" role="status">Ready</output>
+          </form>
+          <output id="attack-live" hidden></output>
+        </details>
+        </aside>
+    </main>
+  </body>
+</html>

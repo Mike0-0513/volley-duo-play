@@ -1,74 +1,57 @@
 <!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Volley Duo — Practice Court</title>
-    <script type="module" crossorigin src="./assets/court-BRFzwrmb.js"></script>
-    <link rel="modulepreload" crossorigin href="./assets/movement-CC_aIXG5.js">
-    <link rel="modulepreload" crossorigin href="./assets/AttackDrill-NKFP_x2E.js">
-    <link rel="stylesheet" crossorigin href="./assets/movement-D-ZAErWY.css">
-  </head>
-  <body>
-    <header class="topbar">
-      <div class="wordmark"><span class="mark" aria-hidden="true"></span>Volley Duo</div>
-      <nav aria-label="Test modes">
-        <a href="./index.html" aria-current="page">Practice court</a>
-        <a href="./pve.html">Play vs AI</a>
-      <a href="./online.html">Play Online</a></nav>
-    </header>
-    <main>
-      <section class="arena" aria-label="Practice court">
-        <div id="court" role="img" aria-label="Overhead volleyball court, with your two players on the lower half"></div>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Volley Duo｜遊戲主選單</title>
+  <script type="module" crossorigin src="./assets/home-Ci-BAFaW.js"></script>
+  <link rel="modulepreload" crossorigin href="./assets/effectRules-BoOAGpKl.js">
+  <link rel="modulepreload" crossorigin href="./assets/preferences-Dp4SvqF2.js">
+  <link rel="modulepreload" crossorigin href="./assets/effectsSetting-vQfz2LIr.js">
+  <link rel="stylesheet" crossorigin href="./assets/effectsSetting-Cxqdx8Xl.css">
+  <link rel="stylesheet" crossorigin href="./assets/home-BmtCyg8Z.css">
+</head>
+<body>
+  <header class="masthead">
+    <h1 class="brand"><span data-icon="ball"></span>Volley<span class="brand-duo">Duo</span></h1>
+    <div class="server"><span id="server-state" role="status" data-state="checking">正在檢查伺服器</span><span class="version" id="version">09A</span></div>
+  </header>
+  <main class="dashboard">
+    <nav class="rail" aria-label="遊戲功能">
+      <button type="button" data-panel="profile"><span data-icon="profile"></span>個人資料</button>
+      <button type="button" data-panel="settings"><span data-icon="settings"></span>設定</button>
+      <button type="button" data-panel="friends"><span data-icon="friends"></span>好友<small>開發中</small></button>
+      <button type="button" data-panel="help"><span data-icon="help"></span>操作說明</button>
+    </nav>
+    <section class="showcase" aria-label="角色展示">
+      <div class="court-lines" aria-hidden="true"></div>
+      <section class="player-label" aria-live="polite" aria-atomic="true">
+        <span class="jersey-number" id="jersey-number"></span>
+        <h2 id="player-name"></h2><p id="player-roman"></p>
+        <div id="home-character-radar"></div>
+        <p id="player-bio"></p>
       </section>
-      <aside class="sidebar">
-        <h1>Practice Court</h1>
-        <fieldset class="court-theme"><legend>Court theme</legend><div class="court-theme-grid"></div></fieldset>
-        <p class="hint">Double-tap any direction to dive.</p>
-        <div class="bindings">
-          <div class="binding"><span class="player-tag blue">A</span><span>Player A</span><div class="keyset"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></div></div>
-          <div class="binding"><span class="player-tag teal">B</span><span>Player B</span><div class="keyset"><kbd>↑</kbd><kbd>←</kbd><kbd>↓</kbd><kbd>→</kbd></div></div>
-        </div>
-        <details class="ball-lab receive-practice" open>
-          <summary id="practice-heading">Receive Practice · First contact only</summary>
-          <form id="receive-practice">
-            <label>Practice mode
-              <select id="practice-mode">
-                <option value="receive">Receive Practice · First contact only</option>
-                <option value="attack">Attack Practice · Receive, set &amp; spike</option>
-              </select>
-            </label>
-            <p class="practice-help" id="practice-help">Practice the first contact. The pass continues to its target. Choose Attack Practice to set and spike.</p>
-            <div class="ball-selects">
-              <label>Incoming route <select id="receive-kind"></select></label>
-              <label>Incoming quality
-                <select id="incoming-quality">
-                  <option value="NORMAL">Normal</option>
-                  <option value="GREAT">Great</option>
-                  <option value="PERFECT">Perfect</option>
-                </select>
-              </label>
-              <label>Target
-                <select id="receive-target-mode">
-                  <option value="fixed">Fixed</option>
-                  <option value="random">Random</option>
-                </select>
-              </label>
-            </div>
-            <fieldset id="receive-target">
-              <legend>Fixed target (m)</legend>
-              <label>X <input name="receiveX" type="number" step="any" required></label>
-              <label>Y <input name="receiveY" type="number" step="any" required></label>
-            </fieldset>
-            <div class="ball-actions">
-              <button class="launch" type="submit">Launch incoming ball</button>
-              <button id="reset-receive" type="button">Reset</button>
-            </div>
-            <output id="receive-result" role="status">Ready</output>
-          </form>
-          <output id="attack-live" hidden></output>
-        </details>
-        </aside>
-    </main>
-  </body>
+      <div class="art-zone"><div id="figure" class="figure"></div></div>
+      <div class="carousel-controls">
+        <button type="button" id="previous" aria-label="上一位角色"><span data-icon="left"></span></button>
+        <output id="position" aria-label="角色順序"></output>
+        <button type="button" id="next" aria-label="下一位角色"><span data-icon="right"></span></button>
+      </div>
+    </section>
+    <section class="modes" aria-label="遊戲模式">
+      <a class="mode featured" href="./pve.html"><span class="mode-icon" data-icon="solo"></span><span><strong>單機模式</strong><small>SINGLE PLAYER</small></span><span data-icon="arrow"></span></a>
+      <a class="mode" href="./online.html"><span class="mode-icon" data-icon="friends"></span><span><strong>多人模式</strong><small>MULTIPLAYER</small></span><span data-icon="arrow"></span></a>
+      <button type="button" class="mode upcoming" data-panel="spectate"><span class="mode-icon" data-icon="eye"></span><span><strong>觀戰模式</strong><small>SPECTATE</small></span><span class="soon">開發中</span></button>
+      <a class="training" href="./practice.html"><span data-icon="ball"></span><span>練習模式 <small>TRAINING</small></span><span data-icon="arrow"></span></a>
+    </section>
+    <section class="roster" aria-labelledby="roster-heading">
+      <h2 id="roster-heading">展示角色</h2>
+      <div id="characters" class="characters"></div>
+    </section>
+  </main>
+  <dialog id="home-dialog" aria-labelledby="dialog-title">
+    <header><h2 id="dialog-title"></h2><form method="dialog"><button class="close" aria-label="關閉">×</button></form></header>
+    <div id="dialog-content"></div>
+  </dialog>
+</body>
 </html>

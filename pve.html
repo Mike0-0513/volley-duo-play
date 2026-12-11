@@ -1,55 +1,146 @@
 <!doctype html>
-<html lang="en">
+<html lang="zh-Hant">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Volley Duo · Play vs AI</title>
-    <script type="module" crossorigin src="./assets/pve-Butgp3uW.js"></script>
-    <link rel="modulepreload" crossorigin href="./assets/movement-CC_aIXG5.js">
-    <link rel="modulepreload" crossorigin href="./assets/AttackDrill-NKFP_x2E.js">
-    <link rel="modulepreload" crossorigin href="./assets/serviceZone-DDfOofP6.js">
-    <link rel="stylesheet" crossorigin href="./assets/movement-D-ZAErWY.css">
+    <script type="module" crossorigin src="./assets/pve-DJaD5A92.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/effectRules-BoOAGpKl.js">
+    <link rel="modulepreload" crossorigin href="./assets/movement-DwYb22mm.js">
+    <link rel="modulepreload" crossorigin href="./assets/CourtThemePicker-NCtiC4yC.js">
+    <link rel="modulepreload" crossorigin href="./assets/setup-DPxTU8eh.js">
+    <link rel="modulepreload" crossorigin href="./assets/effectsSetting-vQfz2LIr.js">
+    <link rel="stylesheet" crossorigin href="./assets/movement-CvOzLJ6y.css">
+    <link rel="stylesheet" crossorigin href="./assets/setup-ScQO7tuO.css">
+    <link rel="stylesheet" crossorigin href="./assets/effectsSetting-Cxqdx8Xl.css">
   </head>
   <body>
-    <header class="topbar">
-      <div class="wordmark"><span class="mark" aria-hidden="true"></span>Volley Duo</div>
-      <nav aria-label="Game modes"><a href="./index.html">Practice court</a><a href="./pve.html" aria-current="page">Play vs AI</a><a href="./online.html">Play Online</a></nav>
+    <header class="topbar" id="pve-setup-nav">
+      <a class="wordmark" href="./index.html" style="color: inherit; text-decoration: none"><span class="mark" aria-hidden="true"></span>Volley Duo</a>
+      <nav aria-label="Game modes"><a href="./practice.html">Practice court</a><a href="./pve.html" aria-current="page">Play vs AI</a><a href="./online.html">Play Online</a></nav>
     </header>
-    <main>
-      <section class="arena" aria-label="Match court"><div id="court" class="service-court"></div></section>
-      <aside class="sidebar">
-        <h1>Play vs AI</h1>
-        <fieldset class="court-theme"><legend>Court theme</legend><div class="court-theme-grid"></div></fieldset>
-        <form id="pve-setup" class="ball-lab">
-          <div class="ball-selects">
-            <label>Mode
-              <select name="mode"><option value="dual">Solo · dual control</option><option value="partner">Solo · AI teammate</option><option value="coop">Two-player co-op</option></select>
-            </label>
-            <label>Difficulty
-              <select name="difficulty"><option>Easy</option><option selected>Normal</option><option>Hard</option></select>
-            </label>
-            <label>Controlled player
-              <select name="slot"><option value="0">A · WASD</option><option value="1">B · arrows</option></select>
-            </label>
-          </div>
-          <p class="practice-help" id="pve-help"></p>
-          <button class="launch" type="submit">Start match</button>
-        </form>
-        <section id="pve-live" hidden>
-          <p id="pve-roster" class="hint" tabindex="-1"></p>
-          <section class="match-score" aria-label="Match score">
-            <div><span>Team 1</span><strong data-match="homeScore">0</strong><small>Serve</small></div>
-            <div><span>Team 2 · AI</span><strong data-match="awayScore">0</strong><small>Serve</small></div>
-          </section>
-          <p id="match-result" role="status" data-match="result"></p>
-          <p class="match-step" data-match="instructions"></p>
-          <div class="ball-actions">
-            <button id="reset-match" type="button">Rematch</button>
-            <button id="pve-back" type="button">Back to menu</button>
-          </div>
-          
+    <form id="pve-setup" lang="zh-Hant">
+      <header class="setup-heading"><div><p>SINGLE PLAYER</p><h1>單機模式</h1></div><a href="./index.html">← 返回首頁</a></header>
+      <section class="setup-bar" aria-label="比賽設定">
+        <div class="setup-controls">
+          <label>操控模式
+            <select name="mode"><option value="dual">單人雙控</option><option value="partner">AI 隊友合作</option><option value="coop">本機雙人合作</option></select>
+          </label>
+          <label>AI 難度
+            <select name="difficulty"><option>Easy</option><option selected>Normal</option><option>Hard</option></select>
+          </label>
+          <label>玩家位置
+            <select name="slot"><option value="0">球員 1 · WASD</option><option value="1">球員 2 · 方向鍵</option></select>
+          </label>
+          <p id="pve-help"></p>
+          <label class="boost-setting">
+            <span><input name="rallyBoost" type="checkbox" checked aria-describedby="boost-help"> 來回攻擊加速 / Rally Boost</span>
+            <small id="boost-help">每完成一波攻擊，下一次扣球速度提高 10 個百分點，最高 180%，得分後重置。</small>
+          </label>
+        </div>
+        <fieldset class="court-theme"><legend>場館</legend><div class="court-theme-grid"></div></fieldset>
+      </section>
+      <section class="lineups" aria-label="隊伍陣容">
+        <section class="lineup-team"><h2>Team 1</h2><div class="lineup-home"></div></section>
+        <div class="versus"><span aria-hidden="true">VS</span><button class="launch" type="submit">開始比賽 <span aria-hidden="true">→</span></button></div>
+        <section class="lineup-team"><h2>Team 2</h2><div class="lineup-away"></div></section>
+      </section>
+    </form>
+    <dialog id="character-picker" lang="zh-Hant" aria-labelledby="picker-title">
+      <header><h2 id="picker-title"></h2><form method="dialog"><button type="submit" aria-label="關閉選角">×</button></form></header>
+      <div class="selection-grid"></div>
+      <div id="picker-radar" aria-live="polite"></div>
+      <button type="button" id="picker-confirm">確認選角</button>
+    </dialog>
+    <div id="pve-live" hidden>
+      <header class="match-bar">
+        <span class="wordmark"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0ZM11 2c-2 3-2 7 0 10m0 0c5 0 8 2 10 5m-10-5c-2 5-5 7-8 7M15 3c-1 2-1 4-1 6m4 6-4 5M4 9l4 2"/></svg>Volley Duo</span>
+        <p id="pve-mode-title"></p>
+        <div class="match-bar-actions">
+          <button type="button" data-audio-mute data-mute-text="靜音" data-unmute-text="取消靜音" aria-pressed="false">靜音</button>
+          <button type="button" id="pve-pause" aria-keyshortcuts="Escape" aria-haspopup="dialog">暫停 <kbd>Esc</kbd></button>
+        </div>
+      </header>
+    </div>
+    <main id="pve-match" inert>
+      <aside class="match-team" data-team="home" aria-labelledby="home-team">
+        <div class="team-score">
+          <h2 id="home-team">己方 <span>Team 1</span></h2>
+          <strong data-match="homeScore">0</strong><small>發球權</small>
+        </div>
+        <div class="match-roster" data-roster="home"></div>
+        <section id="rally-boost" class="rally-boost" aria-label="Rally Boost" hidden>
+          <span>Rally Boost · <span data-match="attackWaves">0 波</span></span>
+          <strong data-match="nextBoost">×1.00</strong>
+          <progress aria-label="Rally Boost 進度" value="0"></progress>
+          <small>下一次重扣倍率</small>
         </section>
       </aside>
+      <section class="arena" aria-label="排球場"><div id="court" class="service-court" tabindex="-1"></div>
+      </section>
+      <aside class="match-team" data-team="away" aria-labelledby="away-team">
+        <div class="team-score">
+          <h2 id="away-team">對方 <span>Team 2</span></h2>
+          <strong data-match="awayScore">0</strong><small>發球權</small>
+        </div>
+        <div class="match-roster" data-roster="away"></div>
+        <section class="match-guide">
+          <p id="match-result" role="status" data-match="result"></p>
+          <h2 id="pve-phase">發球</h2>
+          <p data-match="instructions"></p>
+        </section>
+      </aside>
+      <p id="pve-roster" hidden></p>
+      
     </main>
+    <main id="pve-results" aria-labelledby="result-title" hidden>
+      <header class="results-hero">
+        <a class="results-brand" href="./index.html">Volley Duo</a>
+        <div class="results-outcome">
+          <div><p>比賽結算</p><h1 id="result-title" tabindex="-1"></h1></div>
+          <div class="results-final" aria-label="最終比分">
+            <div><span>己方</span><strong id="results-home-score"></strong></div>
+            <span aria-hidden="true">–</span>
+            <div><span>對方</span><strong id="results-away-score"></strong></div>
+          </div>
+        </div>
+        <dl id="results-match-meta" class="results-meta"></dl>
+      </header>
+      <div class="results-tabs" role="tablist" aria-label="結算數據">
+        <button type="button" id="results-overview-tab" role="tab" aria-controls="results-overview">比賽總覽</button>
+        <button type="button" id="results-players-tab" role="tab" aria-controls="results-players">球員數據</button>
+      </div>
+      <section id="results-overview" role="tabpanel" aria-labelledby="results-overview-tab">
+        <div class="results-records" id="results-records"></div>
+        <div class="results-comparison" id="results-comparison"></div>
+      </section>
+      <section id="results-players" role="tabpanel" aria-labelledby="results-players-tab" hidden></section>
+      <footer class="results-actions">
+        <button type="button" id="results-rematch">再戰一場</button>
+        <button type="button" id="results-setup">返回賽前準備</button>
+        <a href="./index.html">返回首頁</a>
+      </footer>
+    </main>
+    <dialog id="pve-pause-menu" aria-labelledby="pve-pause-title">
+      <header><h2 id="pve-pause-title" tabindex="-1">比賽暫停</h2><button type="button" data-pause="resume" aria-label="繼續比賽">×</button></header>
+      <section data-pause-panel="menu" class="pause-actions">
+        <button type="button" data-pause="resume" autofocus>繼續比賽</button>
+        <button type="button" data-pause="settings">聲音與特效設定</button>
+        <button type="button" id="reset-match" data-pause="restart">重新開始</button>
+        <button type="button" id="pve-back" data-pause="setup">返回賽前準備</button>
+        <button type="button" data-pause="home">返回首頁</button>
+      </section>
+      <section data-pause-panel="settings" hidden>
+        <div id="pve-pause-settings"></div>
+        <button type="button" data-pause="menu">返回暫停選單</button>
+      </section>
+      <section data-pause-panel="confirm" hidden>
+        <p id="pve-pause-confirm-text"></p>
+        <div class="pause-confirm-actions">
+          <button type="button" data-pause="menu">取消</button>
+          <button type="button" data-pause="confirm">確認</button>
+        </div>
+      </section>
+    </dialog>
   </body>
 </html>
