@@ -1,7 +1,7 @@
 {
-  "endpoint": "https://evans-administration-wendy-providers.trycloudflare.com",
-  "generation": "4c3f577c6124982f2fe2cc579bf2ebf0",
-  "buildVersion": "d7e832e96df34be3dffb24a7d37b18ceda888971",
-  "protocolVersion": 6,
-  "updatedAt": "2026-12-12T16:07:18.006Z"
+  "endpoint": "https://core-one-army-valentine.trycloudflare.com",
+  "generation": "129b00f71006e847a916c8d3453d63db",
+  "buildVersion": "8fa8d8417e90887d9f318d735f2d528870cd1dc2",
+  "protocolVersion": 8,
+  "updatedAt": "2026-12-14T06:26:24.348Z"
 }

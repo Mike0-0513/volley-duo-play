@@ -4,34 +4,41 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Volley Duo · Play Online</title>
-    <script type="module" crossorigin src="./assets/online-C6UXPvk2.js"></script>
-    <link rel="modulepreload" crossorigin href="./assets/effectRules-B9hr1Sip.js">
-    <link rel="modulepreload" crossorigin href="./assets/movement-CRD0v5v0.js">
-    <link rel="modulepreload" crossorigin href="./assets/setup-TdbRKaJ3.js">
-    <link rel="modulepreload" crossorigin href="./assets/preferences-DGyhVR9O.js">
-    <link rel="modulepreload" crossorigin href="./assets/effectsSetting-CM0d2OTG.js">
+    <script type="module" crossorigin src="./assets/online-CLn0ggl0.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/effectRules-CmOC83J0.js">
+    <link rel="modulepreload" crossorigin href="./assets/movement-C8_n0Oyx.js">
+    <link rel="modulepreload" crossorigin href="./assets/beginnerPreferences-BIywu-QG.js">
+    <link rel="modulepreload" crossorigin href="./assets/preferences-d_FP67yG.js">
+    <link rel="modulepreload" crossorigin href="./assets/effectsSetting-DBMZBx4Q.js">
     <link rel="stylesheet" crossorigin href="./assets/movement-CvOzLJ6y.css">
-    <link rel="stylesheet" crossorigin href="./assets/setup-ScQO7tuO.css">
+    <link rel="stylesheet" crossorigin href="./assets/beginnerPreferences-uLIiUFPH.css">
     <link rel="stylesheet" crossorigin href="./assets/effectsSetting-nDMIQwVV.css">
-    <link rel="stylesheet" crossorigin href="./assets/online-DlrSZG9f.css">
+    <link rel="stylesheet" crossorigin href="./assets/online-DZ1ZWgTZ.css">
   </head>
   <body>
     <header class="match-bar">
-      <a class="wordmark" href="./index.html"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0ZM11 2c-2 3-2 7 0 10m0 0c5 0 8 2 10 5m-10-5c-2 5-5 7-8 7M15 3c-1 2-1 4-1 6m4 6-4 5M4 9l4 2"/></svg>Volley Duo</a>
-      <p id="online-mode-title">多人模式</p>
+      <div class="match-identity">
+        <a class="wordmark" href="./index.html"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0ZM11 2c-2 3-2 7 0 10m0 0c5 0 8 2 10 5m-10-5c-2 5-5 7-8 7M15 3c-1 2-1 4-1 6m4 6-4 5M4 9l4 2"/></svg>Volley Duo</a>
+        <p id="online-mode-title">多人模式</p>
+      </div>
+      <section class="match-scoreboard" aria-label="比分">
+        <div class="team-score" data-team="home"><h2>己方 <span id="own-name"></span></h2><strong id="own-score" class="score-card">00</strong><small aria-label="發球權" title="發球權">●</small></div>
+        <span class="score-separator" aria-hidden="true"></span>
+        <div class="team-score" data-team="away"><h2>對方 <span id="other-name"></span></h2><strong id="other-score" class="score-card">00</strong><small aria-label="發球權" title="發球權">●</small></div>
+      </section>
       <div class="match-bar-actions">
         <button type="button" id="online-match-settings" aria-keyshortcuts="Escape" hidden>⚙ 設定</button>
         <button type="button" data-audio-mute data-mute-text="靜音" data-unmute-text="取消靜音" aria-pressed="false">靜音</button>
       </div>
     </header>
     <div id="online-shell">
-      <p id="online-status" role="status"></p>
+      <div id="online-status-slot"><p id="online-status" role="status"></p></div>
       <p id="online-server" class="hint" role="status" hidden></p>
       <form id="online-entry">
         <header class="setup-heading"><div><p>PLAY ONLINE</p><h1>多人模式</h1></div><a href="./index.html">← 返回首頁</a></header>
         <label>玩家暱稱 <input name="nickname" required maxlength="48" autocomplete="nickname"></label>
         <div class="online-entry-options">
-          <section><h2>建立房間</h2><label>房間人數 <select name="capacity"><option>2</option><option>3</option><option>4</option></select></label>
+          <section><h2>建立房間</h2><p>四個球員席位，支援 1～4 位真人，其餘由 AI 補位。</p>
             <button class="launch" type="submit" value="create">建立房間</button></section>
           <section><h2>加入房間</h2><label>六位數房號 <input name="code" inputmode="numeric" maxlength="6" autocomplete="off"></label>
             <button type="submit" value="join">加入房間</button></section>
@@ -44,6 +51,8 @@
           <button id="online-room-settings" type="button">⚙ 房間設定</button>
           <button id="online-leave" type="button">離開房間</button>
         </header>
+        <label id="online-bindings-label">我的操作鍵位 <select id="online-bindings"></select></label>
+        <fieldset id="online-beginner" hidden><legend>我的新手輔助</legend></fieldset>
         <section id="online-lineup" aria-label="房間陣容"></section>
         <div class="ball-actions" id="online-lobby-actions"><button id="online-ready" type="button">準備</button><button class="launch" id="online-start" type="button">開始比賽</button></div>
         <small id="online-keys" hidden></small>
@@ -51,18 +60,17 @@
     </div>
     <main id="online-match" hidden>
       <aside class="match-team" data-team="home">
-        <div class="team-score"><h2>己方 <span id="own-name"></span></h2><strong id="own-score">0</strong><small>◉ 發球權</small></div>
         <div class="match-roster" data-roster="home"></div>
-        <section id="rally-boost" class="rally-boost" hidden><span>Rally Boost · <span id="online-waves"></span></span><strong id="online-boost"></strong><progress aria-label="Rally Boost"></progress></section>
+        <section id="rally-boost" class="overdrive" aria-label="Rally Overdrive" hidden></section>
       </aside>
       <section class="arena" aria-label="排球場"><div id="court" class="service-court" tabindex="-1"></div></section>
       <aside class="match-team" data-team="away">
-        <div class="team-score"><h2>對方 <span id="other-name"></span></h2><strong id="other-score">0</strong><small>◉ 發球權</small></div>
         <div class="match-roster" data-roster="away"></div>
         <section class="match-guide"><p id="match-result" role="status"></p><p id="online-cue" class="match-step"></p></section>
+        <div id="online-match-status-slot"></div>
         <button type="button" id="online-match-leave">離開房間</button>
+        
       </aside>
-      
     </main>
     <main id="pve-results" aria-labelledby="result-title" hidden>
       <header class="results-hero">

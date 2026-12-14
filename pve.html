@@ -4,14 +4,14 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Volley Duo · Play vs AI</title>
-    <script type="module" crossorigin src="./assets/pve-BT4Rixpe.js"></script>
-    <link rel="modulepreload" crossorigin href="./assets/effectRules-B9hr1Sip.js">
-    <link rel="modulepreload" crossorigin href="./assets/movement-CRD0v5v0.js">
-    <link rel="modulepreload" crossorigin href="./assets/CourtThemePicker-D41yS-sp.js">
-    <link rel="modulepreload" crossorigin href="./assets/setup-TdbRKaJ3.js">
-    <link rel="modulepreload" crossorigin href="./assets/effectsSetting-CM0d2OTG.js">
+    <script type="module" crossorigin src="./assets/pve-APeg6P8h.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/effectRules-CmOC83J0.js">
+    <link rel="modulepreload" crossorigin href="./assets/movement-C8_n0Oyx.js">
+    <link rel="modulepreload" crossorigin href="./assets/CourtThemePicker-DAqJV3jr.js">
+    <link rel="modulepreload" crossorigin href="./assets/beginnerPreferences-BIywu-QG.js">
+    <link rel="modulepreload" crossorigin href="./assets/effectsSetting-DBMZBx4Q.js">
     <link rel="stylesheet" crossorigin href="./assets/movement-CvOzLJ6y.css">
-    <link rel="stylesheet" crossorigin href="./assets/setup-ScQO7tuO.css">
+    <link rel="stylesheet" crossorigin href="./assets/beginnerPreferences-uLIiUFPH.css">
     <link rel="stylesheet" crossorigin href="./assets/effectsSetting-nDMIQwVV.css">
   </head>
   <body>
@@ -33,6 +33,12 @@
             <select name="slot"><option value="0">球員 1 · WASD</option><option value="1">球員 2 · 方向鍵</option></select>
           </label>
           <p id="pve-help"></p>
+          <label>比賽模式 <select name="gameplayMode" aria-describedby="accessible-help"><option value="standard">標準模式</option><option value="accessible">超極簡單版</option></select></label>
+          <small id="accessible-help" hidden></small>
+          <fieldset id="pve-beginner" hidden>
+            <legend>新手輔助</legend>
+            <label><span><input name="autoServe" type="checkbox"> 自動發球</span></label>
+          </fieldset>
           <label class="boost-setting">
             <span><input name="rallyBoost" type="checkbox" checked aria-describedby="boost-help"> 來回攻擊加速 / Rally Boost</span>
             <small id="boost-help">每完成一波攻擊，下一次扣球速度提高 10 個百分點，最高 180%，得分後重置。</small>
@@ -54,8 +60,21 @@
     </dialog>
     <div id="pve-live" hidden>
       <header class="match-bar">
+      <div class="match-identity">
         <span class="wordmark"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0ZM11 2c-2 3-2 7 0 10m0 0c5 0 8 2 10 5m-10-5c-2 5-5 7-8 7M15 3c-1 2-1 4-1 6m4 6-4 5M4 9l4 2"/></svg>Volley Duo</span>
         <p id="pve-mode-title"></p>
+      </div>
+      <section class="match-scoreboard" aria-label="比分">
+        <div class="team-score" data-team="home">
+          <h2 id="home-team">己方 <span>Team 1</span></h2>
+          <strong data-match="homeScore" class="score-card">00</strong><small aria-label="發球權" title="發球權">●</small>
+        </div>
+        <span class="score-separator" aria-hidden="true"></span>
+        <div class="team-score" data-team="away">
+          <h2 id="away-team">對方 <span>Team 2</span></h2>
+          <strong data-match="awayScore" class="score-card">00</strong><small aria-label="發球權" title="發球權">●</small>
+        </div>
+      </section>
         <div class="match-bar-actions">
           <button type="button" data-audio-mute data-mute-text="靜音" data-unmute-text="取消靜音" aria-pressed="false">靜音</button>
           <button type="button" id="pve-pause" aria-keyshortcuts="Escape" aria-haspopup="dialog">暫停 <kbd>Esc</kbd></button>
@@ -64,34 +83,21 @@
     </div>
     <main id="pve-match" inert>
       <aside class="match-team" data-team="home" aria-labelledby="home-team">
-        <div class="team-score">
-          <h2 id="home-team">己方 <span>Team 1</span></h2>
-          <strong data-match="homeScore">0</strong><small>發球權</small>
-        </div>
         <div class="match-roster" data-roster="home"></div>
-        <section id="rally-boost" class="rally-boost" aria-label="Rally Boost" hidden>
-          <span>Rally Boost · <span data-match="attackWaves">0 波</span></span>
-          <strong data-match="nextBoost">×1.00</strong>
-          <progress aria-label="Rally Boost 進度" value="0"></progress>
-          <small>下一次重扣倍率</small>
-        </section>
+        <section id="rally-boost" class="overdrive" aria-label="Rally Overdrive" hidden></section>
       </aside>
       <section class="arena" aria-label="排球場"><div id="court" class="service-court" tabindex="-1"></div>
       </section>
       <aside class="match-team" data-team="away" aria-labelledby="away-team">
-        <div class="team-score">
-          <h2 id="away-team">對方 <span>Team 2</span></h2>
-          <strong data-match="awayScore">0</strong><small>發球權</small>
-        </div>
         <div class="match-roster" data-roster="away"></div>
         <section class="match-guide">
           <p id="match-result" role="status" data-match="result"></p>
           <h2 id="pve-phase">發球</h2>
           <p data-match="instructions"></p>
         </section>
+        
       </aside>
       <p id="pve-roster" hidden></p>
-      
     </main>
     <main id="pve-results" aria-labelledby="result-title" hidden>
       <header class="results-hero">
