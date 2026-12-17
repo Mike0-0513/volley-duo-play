@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Volley Duo｜橫向觀戰</title>
+  <script type="module" crossorigin src="./assets/watch-DoQ7kxNI.js"></script>
+  <link rel="modulepreload" crossorigin href="./assets/characters-DHbw7BAu.js">
+  <link rel="modulepreload" crossorigin href="./assets/effectRules-B-ZOd3-U.js">
+  <link rel="modulepreload" crossorigin href="./assets/courtArt-BIBCSwEp.js">
+  <link rel="modulepreload" crossorigin href="./assets/playerArt-CFxWRjT8.js">
+  <link rel="modulepreload" crossorigin href="./assets/matchHud-czGrAw8j.js">
+  <link rel="modulepreload" crossorigin href="./assets/pagesDiscovery-Be0YbmUn.js">
+  <link rel="modulepreload" crossorigin href="./assets/preferences-B67IS_Tq.js">
+  <link rel="stylesheet" crossorigin href="./assets/matchHud-DQYZAGyX.css">
+  <link rel="stylesheet" crossorigin href="./assets/watch-CRx1Wjmn.css">
+</head>
+<body>
+  <header class="watch-header">
+    <a href="./spectate.html">← 返回觀戰大廳</a>
+    <div class="watch-center">
+      <span class="watch-live">LIVE</span><span>延遲至少 5 秒</span>
+      <div class="match-scoreboard" aria-label="比賽比分">
+        <div class="team-score" data-team="home"><h2>藍隊</h2><strong class="score-card" id="blue-score">—</strong></div>
+        <div class="team-score" data-team="away"><h2>紅隊</h2><strong class="score-card" id="red-score">—</strong></div>
+      </div>
+      <small id="watch-phase"></small>
+    </div>
+    <div class="watch-audience"><span id="audience">觀戰人數 —</span><button data-audio-mute data-mute-text="靜音" data-unmute-text="取消靜音">靜音</button></div>
+  </header>
+  <main class="watch-layout">
+    <aside class="watch-side blue"><h2>藍隊</h2><div id="blue-roster"></div><section id="rally-boost" class="overdrive" hidden></section></aside>
+    <section class="watch-stage" aria-label="橫向排球場">
+      <div class="watch-court">
+        <canvas id="venue" width="680" height="584" aria-hidden="true"></canvas>
+        <canvas id="play" width="680" height="584" aria-label="藍隊在左，紅隊在右的延遲比賽"></canvas>
+        <p id="watch-status" role="status">正在建立觀戰畫面…</p>
+      </div>
+    </section>
+    <aside class="watch-side red"><h2>紅隊</h2><div id="red-roster"></div></aside>
+    <section class="watch-seating" aria-labelledby="seating-title">
+        <header><h2 id="seating-title">觀眾席</h2><p id="seating-message" role="status">正在安排座位…</p></header>
+        <div id="seating-rows"></div>
+      </section>
+  </main>
+  <section id="watch-results" class="watch-results" aria-labelledby="watch-winner" hidden></section>
+</body>
+</html>

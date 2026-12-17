@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Volley Duo｜觀戰大廳</title>
+  <script type="module" crossorigin src="./assets/spectate-CTEO8aRV.js"></script>
+  <link rel="modulepreload" crossorigin href="./assets/characters-DHbw7BAu.js">
+  <link rel="modulepreload" crossorigin href="./assets/courtArt-BIBCSwEp.js">
+  <link rel="modulepreload" crossorigin href="./assets/pagesDiscovery-Be0YbmUn.js">
+  <link rel="modulepreload" crossorigin href="./assets/preferences-B67IS_Tq.js">
+  <link rel="modulepreload" crossorigin href="./assets/setupArena-TYHWwp-3.js">
+  <link rel="stylesheet" crossorigin href="./assets/setupArena-D8nXxlvZ.css">
+  <link rel="stylesheet" crossorigin href="./assets/arenaBanner-Br--8mq5.css">
+  <link rel="stylesheet" crossorigin href="./assets/spectate-CGGDzoUs.css">
+</head>
+<body class="setup-arena-page spectator-page">
+  <div class="setup-arena-scenery" aria-hidden="true"></div>
+  <header class="spectator-header">
+    <a href="./index.html">← 返回首頁</a>
+    <div class="arena-banner"><div class="arena-banner-cloth">
+      <span lang="ja">一球に、全力を。</span><small>VOLLEY DUO</small>
+    </div></div>
+  </header>
+  <main class="spectator-main">
+    <div class="spectator-heading">
+      <div><h1>觀戰大廳</h1><p>比賽預覽延遲至少 5 秒</p></div>
+      <button type="button" id="refresh">重新整理場次</button>
+    </div>
+    <p id="directory-status" role="status">正在載入場次…</p>
+    <section id="carousel" aria-label="推薦比賽" hidden>
+      <div id="match-track" class="match-track" tabindex="0" aria-label="左右切換推薦比賽"></div>
+      <nav id="carousel-controls" aria-label="場次切換" hidden>
+        <button type="button" id="previous-match" aria-label="上一場">←</button>
+        <div id="match-dots"></div>
+        <output id="match-position"></output>
+        <button type="button" id="next-match" aria-label="下一場">→</button>
+      </nav>
+    </section>
+  </main>
+</body>
+</html>
