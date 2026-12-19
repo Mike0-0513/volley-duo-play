@@ -4,14 +4,14 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Volley Duo｜遊戲主選單</title>
-  <script type="module" crossorigin src="./assets/home-D8xAGaFZ.js"></script>
+  <script type="module" crossorigin src="./assets/home-BTedCpFB.js"></script>
   <link rel="modulepreload" crossorigin href="./assets/characters-03ICUxmP.js">
   <link rel="modulepreload" crossorigin href="./assets/gameEndpoint-CTcX8jPk.js">
   <link rel="modulepreload" crossorigin href="./assets/preferences-Dnb2MyLN.js">
   <link rel="modulepreload" crossorigin href="./assets/effectRules-CSUm_Uyf.js">
   <link rel="modulepreload" crossorigin href="./assets/effectsSetting-DzB-_C7p.js">
   <link rel="stylesheet" crossorigin href="./assets/effectsSetting-nDMIQwVV.css">
-  <link rel="stylesheet" crossorigin href="./assets/home-DFlXAb1n.css">
+  <link rel="stylesheet" crossorigin href="./assets/home-CXrT4aO4.css">
   <link rel="stylesheet" crossorigin href="./assets/arenaBanner-Br--8mq5.css">
 </head>
 <body>
@@ -29,11 +29,6 @@
     <p id="account-message" role="status"></p>
   </dialog>
   <main class="dashboard">
-    <nav class="rail" aria-label="遊戲功能">
-      <button type="button" data-panel="profile"><span data-icon="profile"></span>訪客資料</button>
-      <button type="button" data-panel="settings"><span data-icon="settings"></span>設定</button>
-      <button type="button" data-panel="help"><span data-icon="help"></span>操作說明</button>
-    </nav>
     <section class="showcase" aria-label="角色展示">
       <div class="showcase-floor-light" aria-hidden="true"></div>
       <section class="player-label" aria-live="polite" aria-atomic="true">
@@ -48,18 +43,26 @@
         <output id="position" aria-label="角色順序"></output>
         <button type="button" id="next" aria-label="下一位角色"><span data-icon="right"></span></button>
       </div>
+      <button type="button" class="roster-open" id="roster-open" aria-haspopup="dialog" aria-controls="roster-dialog"><span data-icon="profile"></span>選擇展示角色</button>
     </section>
-    <section class="modes" aria-label="遊戲模式">
-      <a class="mode featured" href="./pve.html"><span class="mode-icon" data-icon="solo"></span><span><strong>單機模式</strong><small>SINGLE PLAYER</small></span><span data-icon="arrow"></span></a>
-      <a class="mode" href="./online.html"><span class="mode-icon" data-icon="multiplayer"></span><span><strong>多人模式</strong><small>MULTIPLAYER</small></span><span data-icon="arrow"></span></a>
-      <a class="mode" href="./spectate.html"><span class="mode-icon" data-icon="eye"></span><span><strong>觀戰模式</strong><small>SPECTATE</small></span><span data-icon="arrow"></span></a>
-      <a class="training" href="./practice.html"><span data-icon="ball"></span><span>練習模式 <small>TRAINING</small></span><span data-icon="arrow"></span></a>
-    </section>
-    <section class="roster" aria-labelledby="roster-heading">
-      <h2 id="roster-heading">展示角色</h2>
-      <div id="characters" class="characters"></div>
-    </section>
+    <div class="home-menu">
+      <nav class="home-tools" aria-label="遊戲功能">
+        <button type="button" data-panel="profile"><span data-icon="profile"></span>訪客資料</button>
+        <button type="button" data-panel="settings"><span data-icon="settings"></span>設定</button>
+        <button type="button" data-panel="help"><span data-icon="help"></span>操作說明</button>
+      </nav>
+      <section class="modes" aria-label="遊戲模式">
+        <a class="mode featured" href="./pve.html"><span class="mode-icon" data-icon="solo"></span><span><strong>單機模式</strong><small>SINGLE PLAYER</small></span><span data-icon="arrow"></span></a>
+        <a class="mode" href="./online.html"><span class="mode-icon" data-icon="multiplayer"></span><span><strong>多人模式</strong><small>MULTIPLAYER</small></span><span data-icon="arrow"></span></a>
+        <a class="mode" href="./spectate.html"><span class="mode-icon" data-icon="eye"></span><span><strong>觀戰模式</strong><small>SPECTATE</small></span><span data-icon="arrow"></span></a>
+        <a class="training" href="./practice.html"><span data-icon="ball"></span><span>練習模式 <small>TRAINING</small></span><span data-icon="arrow"></span></a>
+      </section>
+    </div>
   </main>
+  <dialog id="roster-dialog" aria-labelledby="roster-heading">
+    <header><h2 id="roster-heading">選擇展示角色</h2><form method="dialog"><button class="close" aria-label="關閉">×</button></form></header>
+    <div id="characters" class="characters"></div>
+  </dialog>
   <dialog id="home-dialog" aria-labelledby="dialog-title">
     <header><h2 id="dialog-title"></h2><form method="dialog"><button class="close" aria-label="關閉">×</button></form></header>
     <div id="dialog-content"></div>
