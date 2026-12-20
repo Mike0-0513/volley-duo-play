@@ -4,14 +4,14 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Volley Duo｜遊戲主選單</title>
-  <script type="module" crossorigin src="./assets/home-DkY2nf8g.js"></script>
-  <link rel="modulepreload" crossorigin href="./assets/characters-03ICUxmP.js">
-  <link rel="modulepreload" crossorigin href="./assets/gameEndpoint-C2Dy921D.js">
-  <link rel="modulepreload" crossorigin href="./assets/preferences-Dnb2MyLN.js">
+  <script type="module" crossorigin src="./assets/home-8I9hKaDh.js"></script>
+  <link rel="modulepreload" crossorigin href="./assets/characters-BtUJ4LLd.js">
+  <link rel="modulepreload" crossorigin href="./assets/gameEndpoint-BFh_3l09.js">
+  <link rel="modulepreload" crossorigin href="./assets/preferences-B9dPVBQW.js">
   <link rel="modulepreload" crossorigin href="./assets/effectRules-CRG8Z6j5.js">
-  <link rel="modulepreload" crossorigin href="./assets/effectsSetting-OoIOIR6f.js">
+  <link rel="modulepreload" crossorigin href="./assets/effectsSetting-CyG2-vxv.js">
   <link rel="stylesheet" crossorigin href="./assets/effectsSetting-nDMIQwVV.css">
-  <link rel="stylesheet" crossorigin href="./assets/home-BNxfU07a.css">
+  <link rel="stylesheet" crossorigin href="./assets/home-C3gcySdD.css">
   <link rel="stylesheet" crossorigin href="./assets/arenaBanner-Br--8mq5.css">
 </head>
 <body>
@@ -61,7 +61,11 @@
   </main>
   <dialog id="roster-dialog" aria-labelledby="roster-heading">
     <header><h2 id="roster-heading">選擇展示角色</h2><form method="dialog"><button class="close" aria-label="關閉">×</button></form></header>
-    <div id="characters" class="characters"></div>
+    <div class="roster-browser">
+      <button class="roster-step" id="roster-prev" type="button" aria-label="向左瀏覽角色" aria-controls="characters">‹</button>
+      <div id="characters" class="characters" role="group" aria-label="展示角色列表"></div>
+      <button class="roster-step" id="roster-next" type="button" aria-label="向右瀏覽角色" aria-controls="characters">›</button>
+    </div>
   </dialog>
   <dialog id="home-dialog" aria-labelledby="dialog-title">
     <header><h2 id="dialog-title"></h2><form method="dialog"><button class="close" aria-label="關閉">×</button></form></header>
