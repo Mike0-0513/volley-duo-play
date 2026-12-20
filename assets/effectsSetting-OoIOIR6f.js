@@ -1,4 +1,4 @@
-import{b as y,j as p}from"./characters-03ICUxmP.js";import{v as b,a as s,c as h,r as g,e as f}from"./effectRules-B_Zy_FkW.js";function x(u,r){const{stats:e,role:c,bio:d}=y[r],l=(n,a)=>{const i=n*Math.PI/3-Math.PI/2;return[120+Math.cos(i)*a,96+Math.sin(i)*a]},t=n=>n.map((a,i)=>l(i,a*6.4).join(",")).join(" "),o=p.map((n,a)=>`${n} ${e[a]}／10`).join("，");u.innerHTML=`<figure class="character-radar" data-profile="${r}">
+import{b as y,j as p}from"./characters-03ICUxmP.js";import{v as b,a as s,c as h,r as g,e as f}from"./effectRules-CRG8Z6j5.js";function x(u,r){const{stats:e,role:c,bio:d}=y[r],l=(n,a)=>{const i=n*Math.PI/3-Math.PI/2;return[120+Math.cos(i)*a,96+Math.sin(i)*a]},t=n=>n.map((a,i)=>l(i,a*6.4).join(",")).join(" "),o=p.map((n,a)=>`${n} ${e[a]}／10`).join("，");u.innerHTML=`<figure class="character-radar" data-profile="${r}">
     <figcaption>${c}</figcaption>
     <svg viewBox="0 0 240 192" role="img" aria-label="${o}">
       ${[2,4,6,8,10].map(n=>`<polygon class="radar-grid" points="${t(p.map(()=>n))}"/>`).join("")}
